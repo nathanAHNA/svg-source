@@ -290,10 +290,12 @@ void SVGSource::RenderSVGToTexture_()
 		svgData = svgText_;
 	}
 
+	obs_enter_graphics();
 	for (size_t i = 0; i < textures_.size(); i++) {
 		gs_texture_destroy(textures_[i]);
 	}
 	textures_.clear();
+	obs_leave_graphics();
 
 	const int maxSize = (int)maxTextureSize_;
 	int lastTexture = 1000000;
